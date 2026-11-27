@@ -187,8 +187,16 @@ const favs = new Set();
 /* ---------- catálogo ---------- */
 const cats = ["Todos", ...new Set(PRODUCTOS.map(p=>p.cat))];
 let actual = "Todos";
+const BASE = "https://amybisuteria.github.io/";
+const fotoDe = n => { const p = PRODUCTOS.find(x=>x.nombre===n); return p && p.foto ? BASE + p.foto.replace(/\.png$/,".jpg") : ""; };
 function pedirURL(texto){
-  const msg = encodeURIComponent("¡Hola Amy! Quiero pedir: " + texto);
+  const lineas = texto.split(", ").map(n => { const f = fotoDe(n); return f ? n + "
+" + f : n; }).join("
+
+");
+  const msg = encodeURIComponent("¡Hola Amy! Quiero estos aretes 💗
+
+" + lineas);
   return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${msg}` : "#";
 }
 function pintar(){
