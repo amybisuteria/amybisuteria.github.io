@@ -153,6 +153,9 @@ const PRODUCTOS = [
   {nombre:"Par de aretes 22", cat:"Kawaii", precio:9000, foto:"estudio/par-22.jpg", emoji:"🎀"},
   {nombre:"Par de aretes 23", cat:"Kawaii", precio:9000, foto:"estudio/par-23.jpg", emoji:"🎀"},
   {nombre:"Par de aretes 24", cat:"Kawaii", precio:9000, foto:"estudio/par-24.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 25", cat:"Kawaii", precio:9000, foto:"estudio/par-25.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 26", cat:"Kawaii", precio:9000, foto:"estudio/par-26.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 28", cat:"Kawaii", precio:9000, foto:"estudio/par-28.jpg", emoji:"🎀"},
 ];
 /* Fotos de aretes para que LLUEVAN en la portada (cuando lleguen, poner las rutas: "img/arete1.png"). Vacío = usa dibujitos. */
 const FOTOS_LLUVIA = [...["img/arete-01-1.png", "img/arete-02-1.png", "img/arete-02-2.png", "img/arete-03-1.png", "img/arete-03-2.png", "img/arete-05-1.png", "img/arete-05-2.png", "img/arete-06-1.png", "img/arete-06-2.png", "img/arete-07-1.png", "img/arete-07-2.png", "img/arete-08-1.png", "img/arete-08-2.png", "img/arete-09-1.png", "img/arete-10-1.png", "img/arete-12-1.png", "img/arete-12-2.png", "img/arete-13-1.png", "img/arete-13-2.png", "img/arete-14-1.png", "img/arete-14-2.png", "img/arete-15-1.png", "img/arete-16-1.png", "img/arete-17-1.png", "img/arete-17-2.png", "img/arete-18-1.png", "img/arete-18-2.png", "img/arete-19-1.png", "img/arete-19-2.png", "img/arete-20-1.png", "img/arete-20-2.png", "img/arete-21-1.png", "img/arete-21-2.png", "img/arete-22-1.png", "img/arete-23-1.png", "img/arete-23-2.png", "img/arete-24-1.png", "img/arete-24-2.png", "img/arete-25-1.png", "img/arete-26-1.png", "img/arete-26-2.png", "img/arete-27-1.png", "img/arete-29-1.png", "img/arete-29-2.png", "img/arete-30-1.png", "img/arete-31-1.png", "img/arete-31-2.png", "img/arete-32-1.png", "img/arete-33-1.png", "img/arete-33-2.png", "img/arete-34-1.png", "img/arete-34-2.png", "img/arete-35-1.png", "img/arete-36-1.png", "img/arete-37-1.png", "img/arete-37-2.png", "img/arete-39-k1.png", "img/arete-39-k2.png", "img/arete-40-k1.png", "img/arete-40-k2.png", "img/arete-41-k1.png", "img/arete-41-k2.png", "img/arete-42-k2.png", "img/arete-44-k1.png", "img/arete-44-k2.png"]];
@@ -297,9 +300,9 @@ pintar();
     cont.appendChild(e); e.addEventListener("animationend",ev=>{if(ev.target===e)e.remove()});
   }
   const ancho=()=>innerWidth;
-  setInterval(()=>{ if(document.hidden||cont.children.length>45) return; soltar(Math.random()*(ancho()-40),-90,28+Math.random()*32,8+Math.random()*7); },300);
-  for(let k=0;k<22;k++) soltar(Math.random()*(ancho()-40),Math.random()*innerHeight*.6,26+Math.random()*26,9+Math.random()*7);
-  addEventListener("pointerdown",ev=>{ for(let k=0;k<8;k++) soltar(ev.clientX-20+Math.random()*40,ev.clientY-20,24+Math.random()*18,3+Math.random()*2); },{passive:true});
+  setInterval(()=>{ if(document.hidden||cont.children.length>7) return; soltar(Math.random()*(ancho()-40),-90,24+Math.random()*22,10+Math.random()*7); },2200);
+  for(let k=0;k<3;k++) soltar(Math.random()*(ancho()-40),Math.random()*innerHeight*.6,26+Math.random()*26,9+Math.random()*7);
+  addEventListener("pointerdown",ev=>{ for(let k=0;k<3;k++) soltar(ev.clientX-20+Math.random()*40,ev.clientY-20,24+Math.random()*18,3+Math.random()*2); },{passive:true});
 })();
 </script>
 </body>
