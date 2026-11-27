@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Amy Bisutería</title>
+<meta name="description" content="Aretes kawaii hechos con amor. $9.000 el par. Pide por WhatsApp.">
+<meta property="og:title" content="Amy Bisutería 🎀 Aretes kawaii">
+<meta property="og:description" content="44 pares de aretes kawaii a $9.000 el par. Pagas en efectivo o Nequi.">
+<meta property="og:image" content="https://amybisuteria.github.io/logo/logo-elegido-sin-fondo.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffd0e2">
+<link rel="icon" href="logo/logo-elegido-sin-fondo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -198,7 +205,8 @@ const FOTOS_LLUVIA = [...["img/arete-01-1.png", "img/arete-02-1.png", "img/arete
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const cop = n => "$" + n.toLocaleString("es-CO");
-const favs = new Set();
+let favs = new Set(); try{ favs = new Set(JSON.parse(localStorage.getItem("amy-favs")||"[]")); }catch(e){}
+const guardar = () => { try{ localStorage.setItem("amy-favs", JSON.stringify([...favs])); }catch(e){} };
 
 /* ---------- catálogo ---------- */
 const cats = ["Todos", ...new Set(PRODUCTOS.map(p=>p.cat))];
@@ -229,6 +237,7 @@ function pintar(){
   observar(); actualizarWA();
 }
 function actualizarWA(){
+  guardar();
   const lista = [...favs];
   $("#wa").href = lista.length ? "#" : pedirURL("quiero ver los aretes");
   $("#wa").innerHTML = lista.length ? `Ver mi pedido (${lista.length}) 💗` : "Pedir por WhatsApp 💬";
