@@ -190,13 +190,9 @@ let actual = "Todos";
 const BASE = "https://amybisuteria.github.io/";
 const fotoDe = n => { const p = PRODUCTOS.find(x=>x.nombre===n); return p && p.foto ? BASE + p.foto.replace(/\.png$/,".jpg") : ""; };
 function pedirURL(texto){
-  const lineas = texto.split(", ").map(n => { const f = fotoDe(n); return f ? n + "
-" + f : n; }).join("
-
-");
-  const msg = encodeURIComponent("¡Hola Amy! Quiero estos aretes 💗
-
-" + lineas);
+  const NL = String.fromCharCode(10);
+  const lineas = texto.split(", ").map(n => { const f = fotoDe(n); return f ? n + NL + f : n; }).join(NL + NL);
+  const msg = encodeURIComponent("¡Hola Amy! Quiero estos aretes 💗" + NL + NL + lineas);
   return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${msg}` : "#";
 }
 function pintar(){
