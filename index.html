@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amy Bisutería</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#ff6fa0; --rosa-oscuro:#d94e82; --rosa-claro:#ffe3ee; --crema:#fff8ec;
+  --azul:#7cc3e8; --amarillo:#ffd95e; --lila:#d9c2ff; --tinta:#6b2d4a;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Fredoka',system-ui,sans-serif;background:var(--rosa-claro);color:var(--tinta);line-height:1.45;overflow-x:hidden;
+  background-image:radial-gradient(circle,#fff 0 2px,transparent 3px);background-size:70px 70px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* ---------- PORTADA: llueven aretes ---------- */
+.hero{position:relative;min-height:min(86svh,640px);display:grid;place-items:center;text-align:center;padding:24px 16px 90px;
+  background:linear-gradient(180deg,#ffd0e2 0%,var(--rosa-claro) 100%);overflow:hidden;touch-action:pan-y}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero-in{position:relative;z-index:2;pointer-events:none}
+.hero-in .btn{pointer-events:auto}
+.logo{width:min(380px,82vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 14px #ff6fa055);animation:flota 4s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+.lema{font-size:1.25rem;font-weight:600;margin-top:10px;text-shadow:0 2px 0 #fff}
+.lema span{color:var(--rosa)}
+.tip{font-size:.9rem;opacity:.75;margin-top:6px}
+.nubes{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:3;pointer-events:none}
+
+.btn{position:relative;display:inline-block;background:var(--rosa);color:#fff;border-radius:999px;padding:13px 28px;font:600 1.05rem 'Fredoka',sans-serif;text-decoration:none;
+  box-shadow:0 5px 0 var(--rosa-oscuro);border:0;cursor:pointer;margin-top:14px;overflow:hidden;transition:transform .15s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffff99,transparent);transform:skewX(-20deg);animation:brillo 3.2s infinite}
+@keyframes brillo{0%,60%{left:-70%}100%{left:130%}}
+.btn:hover{transform:translateY(-2px) scale(1.04)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rosa-oscuro)}
+.btn.verde{background:#3ec28f;box-shadow:0 5px 0 #2a9a70}
+
+/* ---------- cinta ---------- */
+.cinta{background:var(--rosa);color:#fff;font-weight:600;overflow:hidden;white-space:nowrap;padding:9px 0;transform:rotate(-1.2deg);margin:-6px -10px 0;position:relative;z-index:4;box-shadow:0 4px 0 var(--rosa-oscuro)}
+.cinta div{display:inline-block;animation:cinta 22s linear infinite}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* ---------- catálogo ---------- */
+h2{text-align:center;font-size:1.8rem;margin:40px 0 14px}
+h2::before,h2::after{content:"✦";color:var(--amarillo);margin:0 10px;display:inline-block;animation:gira 3s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.cats button{font:500 1rem 'Fredoka',sans-serif;border:2px dashed var(--rosa);background:#fff;color:var(--tinta);border-radius:999px;padding:8px 18px;cursor:pointer;transition:transform .15s}
+.cats button:hover{transform:rotate(-3deg) scale(1.06)}
+.cats button.on{background:var(--rosa);color:#fff;border-style:solid}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;perspective:900px}
+.card{background:var(--crema);border:3px dashed #ff9cbd;border-radius:28px;padding:12px;text-align:center;
+  opacity:0;transform:translateY(40px) scale(.85) rotate(var(--r,0deg));transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1);transform-style:preserve-3d}
+.card.vis{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+.card:hover{animation:meneo .5s}
+@keyframes meneo{25%{transform:rotate(-3deg) scale(1.04)}75%{transform:rotate(3deg) scale(1.04)}}
+.foto{aspect-ratio:1;border-radius:22px;background:linear-gradient(135deg,#ffd6e5,#e7f4ff);display:grid;place-items:center;color:#b07a93;font-weight:500;overflow:hidden;position:relative}
+.foto:has(.par){display:flex;align-items:center;justify-content:center}.foto:has(.par) img{width:50%;padding:4%}.foto img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .4s}.precio small{font-weight:400;color:var(--tinta);opacity:.7}
+.card:hover .foto img{transform:scale(1.06)}
+#ver{position:fixed;inset:0;z-index:100;background:#6b2d4acc;display:none;place-items:center;padding:16px;cursor:zoom-out}#ver.on{display:grid}#ver img{max-width:min(92vw,720px);max-height:88svh;border-radius:24px;border:6px solid #fff;box-shadow:0 12px 40px #0006}
+.foto .ph{font-size:3rem;animation:flota 3s ease-in-out infinite}
+.card h3{font-size:1.1rem;margin:10px 0 2px}
+.precio{color:var(--rosa);font-weight:700}
+.card .btn{font-size:.95rem;padding:9px 20px;margin-top:8px}
+.corazon{position:absolute;top:8px;right:10px;font-size:1.5rem;background:none;border:0;cursor:pointer;filter:grayscale(1) opacity(.5);transition:transform .2s}
+.corazon.on{filter:none;animation:late .4s}
+@keyframes late{50%{transform:scale(1.6)}}
+
+/* ---------- pasos ---------- */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:10px}
+.info div{background:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 5px 0 #ffc2d8;transition:transform .2s}
+.info div:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.info b{display:block;font-size:1.1rem;color:var(--rosa)}
+footer{text-align:center;padding:40px 0 90px}
+.flota{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;margin:0;animation:salto 2.6s infinite}
+@keyframes salto{0%,80%,100%{transform:translateY(0)}86%{transform:translateY(-10px)}92%{transform:translateY(0)}96%{transform:translateY(-4px)}}
+
+/* partículas sueltas (corazones al tocar) */
+.p{position:fixed;pointer-events:none;z-index:99;font-size:1.3rem;will-change:transform,opacity}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card{opacity:1;transform:none}
+}
+
+#estrellas{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.est{position:absolute;top:-90px;will-change:transform;opacity:.9;filter:drop-shadow(0 4px 5px rgba(107,45,74,.22));animation:cae linear forwards}
+.est img{display:block;width:100%;animation:bal 2.6s ease-in-out infinite alternate}
+@keyframes cae{to{transform:translate3d(var(--dx),calc(100vh + 160px),0) rotate(var(--rot))}}
+@keyframes bal{from{transform:rotate(-14deg) scale(.94)}to{transform:rotate(14deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#estrellas{display:none}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <canvas id="lluvia"></canvas>
+  <div class="hero-in">
+    <img class="logo" src="logo/logo-elegido-sin-fondo.png" alt="Amy Bisutería">
+    <p class="lema">Aretes <span>kawaii</span> para brillar todos los días 🎀</p>
+    <a class="btn" href="#catalogo">Ver aretes</a>
+    <p class="tip">¡Toca los aretes que caen! 👆</p>
+  </div>
+  <svg class="nubes" viewBox="0 0 400 70" preserveAspectRatio="none"><path fill="#ffe3ee" d="M0 70V40q20-30 45-10 15-25 45-5 20-25 50 0 25-20 50 5 30-15 50 5 25-20 55 0 25-15 50 5 25-10 55 10V70z"/></svg>
+</section>
+
+<div class="cinta"><div id="cinta"></div></div>
+
+<main class="wrap">
+  <h2 id="catalogo">Mis aretes</h2>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2>¿Cómo pedir?</h2>
+  <div class="info">
+    <div><b>1. Escoge 💗</b>Mira los aretes y toca el corazón de tus favoritos.</div>
+    <div><b>2. Escríbeme 💬</b>Toca el botón y tu pedido me llega por WhatsApp.</div>
+    <div><b>3. Paga fácil 🎁</b>Pagas en efectivo o por Nequi. La entrega la acordamos por WhatsApp.</div>
+  </div>
+</main>
+
+<footer class="wrap">Hecho con mucho cariño por Amy 💖</footer>
+<div id="ver"><img alt=""></div>
+<a class="btn verde flota" id="wa" href="#">Pedir por WhatsApp 💬</a>
+
+<script>
+/* ===== DATOS POR CONFIRMAR (nada inventado). Cuando lleguen precios, fotos y WhatsApp, solo se cambia aquí ===== */
+const WHATSAPP = "573102218709";   // WhatsApp de Amy (dado por el usuario)
+const PRODUCTOS = [
+  {nombre:"Par de aretes 1", cat:"Kawaii", precio:9000, foto:"estudio/par-1.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 2", cat:"Kawaii", precio:9000, foto:"estudio/par-2.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 3", cat:"Kawaii", precio:9000, foto:"estudio/par-3.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 4", cat:"Kawaii", precio:9000, foto:"estudio/par-4.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 5", cat:"Kawaii", precio:9000, foto:"estudio/par-5.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 6", cat:"Kawaii", precio:9000, foto:"estudio/par-6.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 7", cat:"Kawaii", precio:9000, foto:"estudio/par-7.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 8", cat:"Kawaii", precio:9000, foto:"estudio/par-8.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 9", cat:"Kawaii", precio:9000, foto:"estudio/par-9.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 10", cat:"Kawaii", precio:9000, foto:"estudio/par-10.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 11", cat:"Kawaii", precio:9000, foto:"estudio/par-11.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 12", cat:"Kawaii", precio:9000, foto:"estudio/par-12.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 13", cat:"Kawaii", precio:9000, foto:"estudio/par-13.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 14", cat:"Kawaii", precio:9000, foto:"estudio/par-14.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 15", cat:"Kawaii", precio:9000, foto:"estudio/par-15.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 16", cat:"Kawaii", precio:9000, foto:"estudio/par-16.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 17", cat:"Kawaii", precio:9000, foto:"estudio/par-17.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 18", cat:"Kawaii", precio:9000, foto:"estudio/par-18.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 19", cat:"Kawaii", precio:9000, foto:"estudio/par-19.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 20", cat:"Kawaii", precio:9000, foto:"estudio/par-20.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 21", cat:"Kawaii", precio:9000, foto:"estudio/par-21.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 22", cat:"Kawaii", precio:9000, foto:"estudio/par-22.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 23", cat:"Kawaii", precio:9000, foto:"estudio/par-23.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 24", cat:"Kawaii", precio:9000, foto:"estudio/par-24.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 25", cat:"Kawaii", precio:9000, foto:"estudio/par-25.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 26", cat:"Kawaii", precio:9000, foto:"estudio/par-26.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 27", cat:"Kawaii", precio:9000, foto:"estudio/par-27.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 28", cat:"Kawaii", precio:9000, foto:"estudio/par-28.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 29", cat:"Kawaii", precio:9000, foto:"estudio/par-29.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 30", cat:"Kawaii", precio:9000, foto:"estudio/par-30.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 31", cat:"Kawaii", precio:9000, foto:"estudio/par-31.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 32", cat:"Kawaii", precio:9000, foto:"estudio/par-32.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 33", cat:"Kawaii", precio:9000, foto:"estudio/par-33.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 34", cat:"Kawaii", precio:9000, foto:"estudio/par-34.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 35", cat:"Kawaii", precio:9000, foto:"estudio/par-35.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 36", cat:"Kawaii", precio:9000, foto:"estudio/par-36.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 37", cat:"Kawaii", precio:9000, foto:"estudio/par-37.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 38", cat:"Kawaii", precio:9000, foto:"estudio/par-38.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 39", cat:"Kawaii", precio:9000, foto:"estudio/par-39.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 40", cat:"Kawaii", precio:9000, foto:"estudio/par-40.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 41", cat:"Kawaii", precio:9000, foto:"estudio/par-41.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 42", cat:"Kawaii", precio:9000, foto:"estudio/par-42.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 43", cat:"Kawaii", precio:9000, foto:"estudio/par-43.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 44", cat:"Kawaii", precio:9000, foto:"estudio/par-44.jpg", emoji:"🎀"},
+];
+/* Fotos de aretes para que LLUEVAN en la portada (cuando lleguen, poner las rutas: "img/arete1.png"). Vacío = usa dibujitos. */
+const FOTOS_LLUVIA = [...["img/arete-01-1.png", "img/arete-02-1.png", "img/arete-02-2.png", "img/arete-03-1.png", "img/arete-03-2.png", "img/arete-05-1.png", "img/arete-05-2.png", "img/arete-06-1.png", "img/arete-06-2.png", "img/arete-07-1.png", "img/arete-07-2.png", "img/arete-08-1.png", "img/arete-08-2.png", "img/arete-09-1.png", "img/arete-10-1.png", "img/arete-12-1.png", "img/arete-12-2.png", "img/arete-13-1.png", "img/arete-13-2.png", "img/arete-14-1.png", "img/arete-14-2.png", "img/arete-15-1.png", "img/arete-16-1.png", "img/arete-17-1.png", "img/arete-17-2.png", "img/arete-18-1.png", "img/arete-18-2.png", "img/arete-19-1.png", "img/arete-19-2.png", "img/arete-20-1.png", "img/arete-20-2.png", "img/arete-21-1.png", "img/arete-21-2.png", "img/arete-22-1.png", "img/arete-23-1.png", "img/arete-23-2.png", "img/arete-24-1.png", "img/arete-24-2.png", "img/arete-25-1.png", "img/arete-26-1.png", "img/arete-26-2.png", "img/arete-27-1.png", "img/arete-29-1.png", "img/arete-29-2.png", "img/arete-30-1.png", "img/arete-31-1.png", "img/arete-31-2.png", "img/arete-32-1.png", "img/arete-33-1.png", "img/arete-33-2.png", "img/arete-34-1.png", "img/arete-34-2.png", "img/arete-35-1.png", "img/arete-36-1.png", "img/arete-37-1.png", "img/arete-37-2.png", "img/arete-39-k1.png", "img/arete-39-k2.png", "img/arete-40-k1.png", "img/arete-40-k2.png", "img/arete-41-k1.png", "img/arete-41-k2.png", "img/arete-42-k2.png", "img/arete-44-k1.png", "img/arete-44-k2.png"], ...Array(6).fill(["img/estrella-1.png","img/estrella-2.png"]).flat()];
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cop = n => "$" + n.toLocaleString("es-CO");
+const favs = new Set();
+
+/* ---------- catálogo ---------- */
+const cats = ["Todos", ...new Set(PRODUCTOS.map(p=>p.cat))];
+let actual = "Todos";
+function pedirURL(texto){
+  const msg = encodeURIComponent("¡Hola Amy! Quiero pedir: " + texto);
+  return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${msg}` : "#";
+}
+function pintar(){
+  $("#cats").innerHTML = cats.map(c=>`<button class="${c===actual?'on':''}" data-c="${c}">${c}</button>`).join("");
+  $("#grid").innerHTML = PRODUCTOS.filter(p=>actual==="Todos"||p.cat===actual).map((p,i)=>`
+    <article class="card" style="--r:${i%2?3:-3}deg;transition-delay:${i*90}ms">
+      <div class="foto">${p.foto?`<img src="${p.foto}" alt="${p.nombre}" loading="lazy" data-ver="${p.foto}">`:`<span class="ph">${p.emoji}</span>`}
+        <button class="corazon ${favs.has(p.nombre)?'on':''}" data-f="${p.nombre}" aria-label="Me gusta">💗</button></div>
+      <h3>${p.nombre}</h3>
+      <div class="precio">${p.precio?cop(p.precio)+" <small>el par</small>":"Precio por confirmar"}</div>
+      <a class="btn" data-pedir="${p.nombre}" href="${pedirURL(p.nombre)}">Lo quiero 💕</a>
+    </article>`).join("");
+  observar(); actualizarWA();
+}
+function actualizarWA(){
+  const lista = [...favs];
+  $("#wa").href = pedirURL(lista.length ? lista.join(", ") : "quiero ver los aretes");
+  $("#wa").innerHTML = lista.length ? `Pedir ${lista.length} 💗 por WhatsApp` : "Pedir por WhatsApp 💬";
+}
+function observar(){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll(".card").forEach(c=>io.observe(c));
+}
+$("#grid").addEventListener("click",e=>{const i=e.target.closest(".foto img"); if(i){$("#ver img").src=i.dataset.ver; $("#ver").classList.add("on");}});
+$("#ver").addEventListener("click",()=>$("#ver").classList.remove("on"));
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#ver").classList.remove("on")});
+$("#cats").addEventListener("click",e=>{const c=e.target.dataset.c; if(c){actual=c;pintar();}});
+$("#grid").addEventListener("click",e=>{
+  const f=e.target.closest(".corazon");
+  if(f){const n=f.dataset.f; favs.has(n)?favs.delete(n):favs.add(n); f.classList.toggle("on"); if(favs.has(n)) explota(e.clientX,e.clientY); actualizarWA();}
+  if(e.target.closest("[data-pedir]")) explota(e.clientX,e.clientY);
+});
+
+/* ---------- cinta ---------- */
+const frase = "✦ aretes kawaii ✦ hechos con amor 💖 ✦ bisutería para niñas lindas 🎀 ";
+$("#cinta").textContent = frase.repeat(8);
+
+/* ---------- explosión de corazones al tocar ---------- */
+function explota(x,y){
+  if(reduce) return;
+  const set=["💖","✨","⭐","💗","🎀"];
+  for(let i=0;i<10;i++){
+    const s=document.createElement("span"); s.className="p"; s.textContent=set[i%set.length];
+    s.style.left=x+"px"; s.style.top=y+"px"; document.body.appendChild(s);
+    const a=Math.random()*Math.PI*2, d=50+Math.random()*70;
+    s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+30}px)) scale(1.2) rotate(${Math.random()*200-100}deg)`,opacity:0}],
+      {duration:800+Math.random()*400,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish=()=>s.remove();
+  }
+}
+/* estela de brillitos con el mouse (solo computador) */
+if(!reduce && matchMedia("(hover:hover)").matches){
+  let t=0; addEventListener("pointermove",e=>{
+    if(performance.now()-t<70) return; t=performance.now();
+    const s=document.createElement("span"); s.className="p"; s.textContent="✦"; s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;font-size:.9rem;color:#ffb300`;
+    document.body.appendChild(s);
+    s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:.9},{transform:"translate(-50%,20px) scale(.2)",opacity:0}],{duration:700}).onfinish=()=>s.remove();
+  });
+}
+
+/* ---------- LLUVIA DE ARETES (canvas con física: caen, rebotan y se empujan con el dedo) ---------- */
+(function(){
+  const cv=$("#lluvia"), ctx=cv.getContext("2d"), hero=$("#hero");
+  let W,H,dpr; const cosas=[]; const colores=["#ff6fa0","#7cc3e8","#ffd95e","#d9c2ff","#ffb3cf"];
+  const imgs=FOTOS_LLUVIA.map(src=>{const i=new Image(); i.src=src; return i;});
+  function tam(){dpr=Math.min(devicePixelRatio||1,2); W=hero.clientWidth; H=hero.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);}
+  tam(); addEventListener("resize",tam);
+
+  function nueva(y){
+    const tipo=imgs.length&&Math.random()<.75?"foto":["corazon","estrella","perla","argolla","lazo"][Math.random()*5|0];
+    const r=(W<500?17:24)+Math.random()*12;
+    return {tipo,r,x:r+Math.random()*(W-2*r),y:y??-r-Math.random()*H*.9,vx:(Math.random()-.5)*1.2,vy:Math.random()*2,
+      a:Math.random()*6.28,va:(Math.random()-.5)*.06,c:colores[Math.random()*colores.length|0],img:imgs.length?imgs[Math.random()*imgs.length|0]:null};
+  }
+  const N=reduce?14:(W<500?20:30);
+  for(let i=0;i<N;i++) cosas.push(nueva(reduce?H*.6+Math.random()*H*.3:undefined));
+
+  function corazon(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,r*.9);ctx.bezierCurveTo(-r*1.5,-r*.1,-r*.7,-r*1.1,0,-r*.4);ctx.bezierCurveTo(r*.7,-r*1.1,r*1.5,-r*.1,0,r*.9);ctx.fill();}
+  function estrella(r,c){ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r;const a=i*Math.PI/5-Math.PI/2;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}ctx.closePath();ctx.fill();}
+  function dibuja(o){
+    ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.a);
+    if(o.tipo==="foto"&&o.img&&o.img.complete&&o.img.naturalWidth){{const k=o.r*2.6/Math.max(o.img.naturalWidth,o.img.naturalHeight);const w=o.img.naturalWidth*k,h=o.img.naturalHeight*k;ctx.drawImage(o.img,-w/2,-h/2,w,h);}}
+    else if(o.tipo==="corazon") corazon(0,0,o.r*.8,o.c);
+    else if(o.tipo==="estrella") estrella(o.r,o.c);
+    else if(o.tipo==="perla"){const g=ctx.createRadialGradient(-o.r*.3,-o.r*.3,1,0,0,o.r);g.addColorStop(0,"#fff");g.addColorStop(1,o.c);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,o.r*.8,0,6.28);ctx.fill();}
+    else if(o.tipo==="argolla"){ctx.strokeStyle="#f0b429";ctx.lineWidth=o.r*.22;ctx.beginPath();ctx.arc(0,0,o.r*.8,0,6.28);ctx.stroke();ctx.fillStyle=o.c;ctx.beginPath();ctx.arc(0,o.r*.8,o.r*.28,0,6.28);ctx.fill();}
+    else {ctx.fillStyle="#ffd95e";ctx.strokeStyle="#e0b020";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-o.r,-o.r*.7);ctx.lineTo(-o.r,o.r*.7);ctx.closePath();ctx.moveTo(0,0);ctx.lineTo(o.r,-o.r*.7);ctx.lineTo(o.r,o.r*.7);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,o.r*.25,0,6.28);ctx.fill();ctx.stroke();}
+    ctx.restore();
+  }
+  function paso(){
+    ctx.clearRect(0,0,W,H);
+    for(const o of cosas){
+      if(!reduce){ o.vy+=.18; o.x+=o.vx; o.y+=o.vy; o.a+=o.va; o.vx*=.995; }
+      const piso=H-o.r-26;
+      if(o.y>piso){o.y=piso;o.vy*=-.55;o.vx*=.9;o.va*=.9; if(Math.abs(o.vy)<.6)o.vy=0;}
+      if(o.x<o.r){o.x=o.r;o.vx*=-.7} if(o.x>W-o.r){o.x=W-o.r;o.vx*=-.7}
+      dibuja(o);
+    }
+    requestAnimationFrame(paso);
+  }
+  /* tocar: empuja y hace saltar los aretes cercanos */
+  function toque(e){
+    const b=cv.getBoundingClientRect(), px=e.clientX-b.left, py=e.clientY-b.top; let tocado=false;
+    for(const o of cosas){
+      const dx=o.x-px, dy=o.y-py, d=Math.hypot(dx,dy);
+      if(d<110){const f=(110-d)/110; o.vx+=dx/(d||1)*f*9; o.vy-=6+f*9; o.va+=(Math.random()-.5)*.4; tocado=true;}
+    }
+    if(tocado) explota(e.clientX,e.clientY);
+  }
+  hero.addEventListener("pointerdown",toque);
+  hero.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch")toque(e)});
+  /* un empujoncito al celular al inclinarlo (si el teléfono lo permite) */
+  addEventListener("devicemotion",e=>{const a=e.accelerationIncludingGravity; if(!a||reduce)return; if(Math.abs(a.x)>14) cosas.forEach(o=>{o.vy-=3;o.vx+=(Math.random()-.5)*4});});
+  paso();
+})();
+
+pintar();
+
+/* Estrellitas kawaii que caen por toda la página y al tocar */
+(function(){
+  if(reduce) return;
+  const cont=document.createElement("div"); cont.id="estrellas"; document.body.appendChild(cont);
+  const fuentes=["img/estrella-1.png","img/estrella-2.png"];
+  function soltar(x,y,tam,dur){
+    const e=document.createElement("div"); e.className="est";
+    e.style.cssText=`left:${x}px;top:${y}px;width:${tam}px;--dx:${(Math.random()-.5)*160}px;--rot:${(Math.random()-.5)*540}deg;animation-duration:${dur}s`;
+    const i=new Image(); i.src=fuentes[Math.random()*2|0]; i.alt=""; i.style.animationDelay=(-Math.random()*2)+"s"; e.appendChild(i);
+    cont.appendChild(e); e.addEventListener("animationend",ev=>{if(ev.target===e)e.remove()});
+  }
+  const ancho=()=>innerWidth;
+  setInterval(()=>{ if(document.hidden||cont.children.length>16) return; soltar(Math.random()*(ancho()-40),-90,26+Math.random()*26,9+Math.random()*7); },900);
+  for(let k=0;k<6;k++) soltar(Math.random()*(ancho()-40),Math.random()*innerHeight*.6,26+Math.random()*26,9+Math.random()*7);
+  addEventListener("pointerdown",ev=>{ for(let k=0;k<5;k++) soltar(ev.clientX-20+Math.random()*40,ev.clientY-20,24+Math.random()*18,3+Math.random()*2); },{passive:true});
+})();
+</script>
+</body>
+</html>
