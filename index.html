@@ -65,7 +65,7 @@ h2::before,h2::after{content:"✦";color:var(--amarillo);margin:0 10px;display:i
 .card h3{font-size:1.1rem;margin:10px 0 2px}
 .precio{color:var(--rosa);font-weight:700}
 .card .btn{font-size:.95rem;padding:9px 20px;margin-top:8px}
-.corazon{position:absolute;top:8px;right:10px;font-size:1.5rem;background:none;border:0;cursor:pointer;filter:grayscale(1) opacity(.5);transition:transform .2s}
+.corazon{position:absolute;top:2px;right:2px;width:44px;height:44px;font-size:1.5rem;background:none;border:0;cursor:pointer;filter:grayscale(1) opacity(.5);transition:transform .2s}
 .corazon.on{filter:none;animation:late .4s}
 @keyframes late{50%{transform:scale(1.6)}}
 
@@ -200,7 +200,7 @@ function pintar(){
   $("#grid").innerHTML = PRODUCTOS.filter(p=>actual==="Todos"||p.cat===actual).map((p,i)=>`
     <article class="card" style="--r:${i%2?3:-3}deg;transition-delay:${(i%4)*60}ms">
       <div class="foto">${p.foto?`<img src="${p.foto.replace('par-','mini-')}" onerror="this.onerror=null;this.src=this.dataset.ver" alt="${p.nombre}" loading="lazy" decoding="async" width="360" height="360" data-ver="${p.foto}">`:`<span class="ph">${p.emoji}</span>`}
-        <button class="corazon ${favs.has(p.nombre)?'on':''}" data-f="${p.nombre}" aria-label="Me gusta">💗</button></div>
+        <button class="corazon ${favs.has(p.nombre)?'on':''}" data-f="${p.nombre}" aria-pressed="${favs.has(p.nombre)}" aria-label="Agregar ${p.nombre} a mi pedido">💗</button></div>
       <h3>${p.nombre}</h3>
       <div class="precio">${p.precio?cop(p.precio)+" <small>el par</small>":"Precio por confirmar"}</div>
       <a class="btn" data-pedir="${p.nombre}" href="${pedirURL(p.nombre)}">Lo quiero 💕</a>
@@ -222,7 +222,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")$("#ver").classList.remove("o
 $("#cats").addEventListener("click",e=>{const c=e.target.dataset.c; if(c){actual=c;pintar();}});
 $("#grid").addEventListener("click",e=>{
   const f=e.target.closest(".corazon");
-  if(f){const n=f.dataset.f; favs.has(n)?favs.delete(n):favs.add(n); f.classList.toggle("on"); if(favs.has(n)) explota(e.clientX,e.clientY); actualizarWA();}
+  if(f){const n=f.dataset.f; favs.has(n)?favs.delete(n):favs.add(n); f.classList.toggle("on"); f.setAttribute("aria-pressed",favs.has(n)); if(favs.has(n)) explota(e.clientX,e.clientY); actualizarWA();}
   if(e.target.closest("[data-pedir]")) explota(e.clientX,e.clientY);
 });
 
