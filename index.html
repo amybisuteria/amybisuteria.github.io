@@ -40,7 +40,7 @@ body{font-family:'Fredoka',system-ui,sans-serif;background:var(--rosa-claro);col
 
 /* ---------- cinta ---------- */
 .cinta{background:var(--rosa);color:#fff;font-weight:600;overflow:hidden;white-space:nowrap;padding:9px 0;transform:rotate(-1.2deg);margin:-6px -10px 0;position:relative;z-index:4;box-shadow:0 4px 0 var(--rosa-oscuro)}
-.cinta div{display:inline-block;animation:cinta 22s linear infinite}
+.cinta div{display:inline-block}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
 /* ---------- catálogo ---------- */
@@ -55,7 +55,7 @@ h2::before,h2::after{content:"✦";color:var(--amarillo);margin:0 10px;display:i
 .card{background:var(--crema);border:3px dashed #ff9cbd;border-radius:28px;padding:12px;text-align:center;
   opacity:0;transform:translateY(40px) scale(.85) rotate(var(--r,0deg));transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
 .card.vis{opacity:1;transform:translateY(0) scale(1) rotate(0)}
-.card:hover{animation:meneo .5s}
+
 @keyframes meneo{25%{transform:rotate(-3deg) scale(1.04)}75%{transform:rotate(3deg) scale(1.04)}}
 .foto{aspect-ratio:1;border-radius:22px;background:linear-gradient(135deg,#ffd6e5,#e7f4ff);display:grid;place-items:center;color:#b07a93;font-weight:500;overflow:hidden;position:relative}
 .foto:has(.par){display:flex;align-items:center;justify-content:center}.foto:has(.par) img{width:50%;padding:4%}.foto img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .4s}.precio small{font-weight:400;color:var(--tinta);opacity:.7}
@@ -65,6 +65,7 @@ h2::before,h2::after{content:"✦";color:var(--amarillo);margin:0 10px;display:i
 .card h3{font-size:1.1rem;margin:10px 0 2px}
 .precio{color:var(--rosa);font-weight:700}
 .card .btn{font-size:.95rem;padding:9px 20px;margin-top:8px}
+.pide.on{background:#3ec28f;box-shadow:0 5px 0 #2a9a70}
 .corazon{position:absolute;top:2px;right:2px;width:44px;height:44px;font-size:1.5rem;background:none;border:0;cursor:pointer;filter:grayscale(1) opacity(.5);transition:transform .2s}
 .corazon.on{filter:none;animation:late .4s}
 @keyframes late{50%{transform:scale(1.6)}}
@@ -72,12 +73,24 @@ h2::before,h2::after{content:"✦";color:var(--amarillo);margin:0 10px;display:i
 /* ---------- pasos ---------- */
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:10px}
 .info div{background:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 5px 0 #ffc2d8;transition:transform .2s}
-.info div:hover{transform:translateY(-6px) rotate(-1.5deg)}
+
 .info b{display:block;font-size:1.1rem;color:var(--rosa)}
 footer{text-align:center;padding:40px 0 90px}
-.flota{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;margin:0;animation:salto 2.6s infinite}
+.flota{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;margin:0}
 @keyframes salto{0%,80%,100%{transform:translateY(0)}86%{transform:translateY(-10px)}92%{transform:translateY(0)}96%{transform:translateY(-4px)}}
 
+#resumen{position:fixed;inset:0;z-index:101;background:#6b2d4acc;display:none;place-items:center;padding:16px}#resumen.on{display:grid}
+.res{background:#fff;border-radius:28px;padding:20px;width:min(440px,100%);max-height:88svh;overflow:auto;text-align:center}
+.res ul{list-style:none;padding:0;margin:10px 0;text-align:left}
+.res li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:2px dashed #ffc2d8}
+.res li img{border-radius:12px;width:56px;height:56px}.res li span{flex:1}.res li b{color:var(--rosa-oscuro)}
+.res li button{border:0;background:var(--rosa-claro);border-radius:50%;width:40px;height:40px;font-size:1rem;cursor:pointer;color:var(--tinta)}
+.tot{font-weight:700;font-size:1.3rem;color:var(--rosa-oscuro)}
+.seguir{display:block;margin:12px auto 0;border:0;background:none;font:500 1rem Fredoka,sans-serif;color:var(--tinta);text-decoration:underline;padding:10px;cursor:pointer}
+#arriba{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;width:48px;height:48px;border-radius:50%;border:0;background:var(--rosa);color:#fff;font-size:1.4rem;box-shadow:0 4px 0 var(--rosa-oscuro);cursor:pointer;display:none}
+#arriba.on{display:block}
+.paso1{max-width:980px;margin:0 auto;padding:14px 16px 0;text-align:center;font-weight:500}
+.paso1 span{display:inline-block;margin:2px 8px}
 /* partículas sueltas (corazones al tocar) */
 .p{position:fixed;pointer-events:none;z-index:99;font-size:1.3rem;will-change:transform,opacity}
 
@@ -110,71 +123,72 @@ footer{text-align:center;padding:40px 0 90px}
 
 <div class="cinta"><div id="cinta"></div></div>
 
+<p class="paso1"><span>1. Toca <b>Agregar 💗</b></span><span>2. Mira tu pedido y envíalo por WhatsApp 💬</span><span>3. Pagas en efectivo o Nequi 🎁</span></p>
 <main class="wrap">
   <h2 id="catalogo">Mis aretes</h2>
   <div class="cats" id="cats"></div>
   <div class="grid" id="grid"></div>
 
-  <h2>¿Cómo pedir?</h2>
-  <div class="info">
-    <div><b>1. Escoge 💗</b>Mira los aretes y toca el corazón de tus favoritos.</div>
-    <div><b>2. Escríbeme 💬</b>Toca el botón y tu pedido me llega por WhatsApp.</div>
-    <div><b>3. Paga fácil 🎁</b>Pagas en efectivo o por Nequi. La entrega la acordamos por WhatsApp.</div>
-  </div>
 </main>
 
 <footer class="wrap">Hecho con mucho cariño por Amy 💖</footer>
 <div id="ver"><img alt=""></div>
+<div id="resumen" role="dialog" aria-label="Mi pedido"><div class="res">
+  <h3>Mi pedido 💗</h3><ul id="res-lista"></ul><p class="tot" id="res-tot"></p>
+  <a class="btn verde" id="res-wa" href="#">Enviar por WhatsApp 💬</a>
+  <button class="seguir" id="res-cerrar">Seguir viendo aretes</button>
+</div></div>
+<button id="arriba" aria-label="Volver arriba">↑</button>
 <a class="btn verde flota" id="wa" href="#">Pedir por WhatsApp 💬</a>
 
 <script>
 /* ===== DATOS POR CONFIRMAR (nada inventado). Cuando lleguen precios, fotos y WhatsApp, solo se cambia aquí ===== */
 const WHATSAPP = "573102218709";   // WhatsApp de Amy (dado por el usuario)
 const PRODUCTOS = [
-  {nombre:"Par de aretes 1", cat:"Kawaii", precio:9000, foto:"estudio/par-1.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 2", cat:"Kawaii", precio:9000, foto:"estudio/par-2.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 3", cat:"Kawaii", precio:9000, foto:"estudio/par-3.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 4", cat:"Kawaii", precio:9000, foto:"estudio/par-4.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 5", cat:"Kawaii", precio:9000, foto:"estudio/par-5.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 6", cat:"Kawaii", precio:9000, foto:"estudio/par-6.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 7", cat:"Kawaii", precio:9000, foto:"estudio/par-7.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 8", cat:"Kawaii", precio:9000, foto:"estudio/par-8.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 9", cat:"Kawaii", precio:9000, foto:"estudio/par-9.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 10", cat:"Kawaii", precio:9000, foto:"estudio/par-10.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 11", cat:"Kawaii", precio:9000, foto:"estudio/par-11.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 12", cat:"Kawaii", precio:9000, foto:"estudio/par-12.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 13", cat:"Kawaii", precio:9000, foto:"estudio/par-13.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 14", cat:"Kawaii", precio:9000, foto:"estudio/par-14.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 15", cat:"Kawaii", precio:9000, foto:"estudio/par-15.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 16", cat:"Kawaii", precio:9000, foto:"estudio/par-16.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 17", cat:"Kawaii", precio:9000, foto:"estudio/par-17.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 18", cat:"Kawaii", precio:9000, foto:"estudio/par-18.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 19", cat:"Kawaii", precio:9000, foto:"estudio/par-19.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 20", cat:"Kawaii", precio:9000, foto:"estudio/par-20.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 21", cat:"Kawaii", precio:9000, foto:"estudio/par-21.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 22", cat:"Kawaii", precio:9000, foto:"estudio/par-22.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 23", cat:"Kawaii", precio:9000, foto:"estudio/par-23.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 24", cat:"Kawaii", precio:9000, foto:"estudio/par-24.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 25", cat:"Kawaii", precio:9000, foto:"estudio/par-25.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 26", cat:"Kawaii", precio:9000, foto:"estudio/par-26.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 27", cat:"Kawaii", precio:9000, foto:"estudio/par-27.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 28", cat:"Kawaii", precio:9000, foto:"estudio/par-28.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 29", cat:"Kawaii", precio:9000, foto:"estudio/par-29.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 30", cat:"Kawaii", precio:9000, foto:"estudio/par-30.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 31", cat:"Kawaii", precio:9000, foto:"estudio/par-31.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 32", cat:"Kawaii", precio:9000, foto:"estudio/par-32.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 33", cat:"Kawaii", precio:9000, foto:"estudio/par-33.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 34", cat:"Kawaii", precio:9000, foto:"estudio/par-34.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 35", cat:"Kawaii", precio:9000, foto:"estudio/par-35.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 36", cat:"Kawaii", precio:9000, foto:"estudio/par-36.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 37", cat:"Kawaii", precio:9000, foto:"estudio/par-37.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 38", cat:"Kawaii", precio:9000, foto:"estudio/par-38.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 39", cat:"Kawaii", precio:9000, foto:"estudio/par-39.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 40", cat:"Kawaii", precio:9000, foto:"estudio/par-40.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 41", cat:"Kawaii", precio:9000, foto:"estudio/par-41.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 42", cat:"Kawaii", precio:9000, foto:"estudio/par-42.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 43", cat:"Kawaii", precio:9000, foto:"estudio/par-43.jpg", emoji:"🎀"},
-  {nombre:"Par de aretes 44", cat:"Kawaii", precio:9000, foto:"estudio/par-44.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 1", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-1.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 2", cat:"Personajes ✨", precio:9000, foto:"estudio/par-2.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 3", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-3.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 4", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-4.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 5", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-5.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 6", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-6.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 7", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-7.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 8", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-8.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 9", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-9.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 10", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-10.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 11", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-11.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 12", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-12.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 13", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-13.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 14", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-14.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 15", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-15.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 16", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-16.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 17", cat:"Personajes ✨", precio:9000, foto:"estudio/par-17.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 18", cat:"Personajes ✨", precio:9000, foto:"estudio/par-18.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 19", cat:"Personajes ✨", precio:9000, foto:"estudio/par-19.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 20", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-20.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 21", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-21.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 22", cat:"Personajes ✨", precio:9000, foto:"estudio/par-22.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 23", cat:"Personajes ✨", precio:9000, foto:"estudio/par-23.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 24", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-24.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 25", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-25.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 26", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-26.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 27", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-27.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 28", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-28.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 29", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-29.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 30", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-30.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 31", cat:"Personajes ✨", precio:9000, foto:"estudio/par-31.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 32", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-32.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 33", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-33.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 34", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-34.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 35", cat:"Personajes ✨", precio:9000, foto:"estudio/par-35.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 36", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-36.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 37", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-37.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 38", cat:"Personajes ✨", precio:9000, foto:"estudio/par-38.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 39", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-39.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 40", cat:"Animalitos 🐰", precio:9000, foto:"estudio/par-40.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 41", cat:"Dulces 🍭", precio:9000, foto:"estudio/par-41.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 42", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-42.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 43", cat:"Personajes ✨", precio:9000, foto:"estudio/par-43.jpg", emoji:"🎀"},
+  {nombre:"Par de aretes 44", cat:"Comidita 🍓", precio:9000, foto:"estudio/par-44.jpg", emoji:"🎀"},
 ];
 /* Fotos de aretes para que LLUEVAN en la portada (cuando lleguen, poner las rutas: "img/arete1.png"). Vacío = usa dibujitos. */
 const FOTOS_LLUVIA = [...["img/arete-01-1.png", "img/arete-02-1.png", "img/arete-02-2.png", "img/arete-03-1.png", "img/arete-03-2.png", "img/arete-05-1.png", "img/arete-05-2.png", "img/arete-06-1.png", "img/arete-06-2.png", "img/arete-07-1.png", "img/arete-07-2.png", "img/arete-08-1.png", "img/arete-08-2.png", "img/arete-09-1.png", "img/arete-10-1.png", "img/arete-12-1.png", "img/arete-12-2.png", "img/arete-13-1.png", "img/arete-13-2.png", "img/arete-14-1.png", "img/arete-14-2.png", "img/arete-15-1.png", "img/arete-16-1.png", "img/arete-17-1.png", "img/arete-17-2.png", "img/arete-18-1.png", "img/arete-18-2.png", "img/arete-19-1.png", "img/arete-19-2.png", "img/arete-20-1.png", "img/arete-20-2.png", "img/arete-21-1.png", "img/arete-21-2.png", "img/arete-22-1.png", "img/arete-23-1.png", "img/arete-23-2.png", "img/arete-24-1.png", "img/arete-24-2.png", "img/arete-25-1.png", "img/arete-26-1.png", "img/arete-26-2.png", "img/arete-27-1.png", "img/arete-29-1.png", "img/arete-29-2.png", "img/arete-30-1.png", "img/arete-31-1.png", "img/arete-31-2.png", "img/arete-32-1.png", "img/arete-33-1.png", "img/arete-33-2.png", "img/arete-34-1.png", "img/arete-34-2.png", "img/arete-35-1.png", "img/arete-36-1.png", "img/arete-37-1.png", "img/arete-37-2.png", "img/arete-39-k1.png", "img/arete-39-k2.png", "img/arete-40-k1.png", "img/arete-40-k2.png", "img/arete-41-k1.png", "img/arete-41-k2.png", "img/arete-42-k2.png", "img/arete-44-k1.png", "img/arete-44-k2.png"]];
@@ -200,30 +214,44 @@ function pintar(){
   $("#grid").innerHTML = PRODUCTOS.filter(p=>actual==="Todos"||p.cat===actual).map((p,i)=>`
     <article class="card" style="--r:${i%2?3:-3}deg;transition-delay:${(i%4)*60}ms">
       <div class="foto">${p.foto?`<img src="${p.foto.replace('par-','mini-')}" onerror="this.onerror=null;this.src=this.dataset.ver" alt="${p.nombre}" loading="lazy" decoding="async" width="360" height="360" data-ver="${p.foto}">`:`<span class="ph">${p.emoji}</span>`}
-        <button class="corazon ${favs.has(p.nombre)?'on':''}" data-f="${p.nombre}" aria-pressed="${favs.has(p.nombre)}" aria-label="Agregar ${p.nombre} a mi pedido">💗</button></div>
+</div>
       <h3>${p.nombre}</h3>
       <div class="precio">${p.precio?cop(p.precio)+" <small>el par</small>":"Precio por confirmar"}</div>
-      <a class="btn" data-pedir="${p.nombre}" href="${pedirURL(p.nombre)}">Lo quiero 💕</a>
+      <button class="btn pide ${favs.has(p.nombre)?"on":""}" data-f="${p.nombre}" aria-pressed="${favs.has(p.nombre)}">${favs.has(p.nombre)?"Agregado ✓":"Agregar 💗"}</button>
     </article>`).join("");
   observar(); actualizarWA();
 }
 function actualizarWA(){
   const lista = [...favs];
-  $("#wa").href = pedirURL(lista.length ? lista.join(", ") : "quiero ver los aretes");
-  $("#wa").innerHTML = lista.length ? `Pedir ${lista.length} 💗 por WhatsApp` : "Pedir por WhatsApp 💬";
+  $("#wa").href = lista.length ? "#" : pedirURL("quiero ver los aretes");
+  $("#wa").innerHTML = lista.length ? `Ver mi pedido (${lista.length}) 💗` : "Pedir por WhatsApp 💬";
 }
+function abrirResumen(){
+  const lista = [...favs], tot = lista.length*9000;
+  $("#res-lista").innerHTML = lista.map(n=>{const p=PRODUCTOS.find(x=>x.nombre===n);return `<li><img src="${p.foto.replace("par-","mini-")}" onerror="this.onerror=null;this.src='${p.foto}'" alt="" width="56" height="56"><span>${n}</span><b>${cop(p.precio)}</b><button data-q="${n}" aria-label="Quitar ${n}">✕</button></li>`}).join("");
+  $("#res-tot").textContent = lista.length + (lista.length===1?" par":" pares") + " = " + cop(tot);
+  $("#res-wa").href = pedirURL(lista.join(", "));
+  $("#resumen").classList.add("on");
+}
+$("#wa").addEventListener("click",e=>{ if(favs.size){e.preventDefault(); abrirResumen();} });
+$("#resumen").addEventListener("click",e=>{
+  const q=e.target.closest("[data-q]");
+  if(q){favs.delete(q.dataset.q); actualizarWA(); pintar(); favs.size?abrirResumen():$("#resumen").classList.remove("on"); return;}
+  if(e.target===$("#resumen")||e.target.closest("#res-cerrar")) $("#resumen").classList.remove("on");
+});
 function observar(){
   const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll(".card").forEach(c=>io.observe(c));
 }
 $("#grid").addEventListener("click",e=>{const i=e.target.closest(".foto img"); if(i){$("#ver img").src=i.dataset.ver; $("#ver").classList.add("on");}});
 $("#ver").addEventListener("click",()=>$("#ver").classList.remove("on"));
-addEventListener("keydown",e=>{if(e.key==="Escape")$("#ver").classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("#ver").classList.remove("on");$("#resumen").classList.remove("on")}});
+addEventListener("scroll",()=>$("#arriba").classList.toggle("on",scrollY>700),{passive:true});
+$("#arriba").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 $("#cats").addEventListener("click",e=>{const c=e.target.dataset.c; if(c){actual=c;pintar();}});
 $("#grid").addEventListener("click",e=>{
-  const f=e.target.closest(".corazon");
-  if(f){const n=f.dataset.f; favs.has(n)?favs.delete(n):favs.add(n); f.classList.toggle("on"); f.setAttribute("aria-pressed",favs.has(n)); if(favs.has(n)) explota(e.clientX,e.clientY); actualizarWA();}
-  if(e.target.closest("[data-pedir]")) explota(e.clientX,e.clientY);
+  const f=e.target.closest(".pide");
+  if(f){const n=f.dataset.f; favs.has(n)?favs.delete(n):favs.add(n); const on=favs.has(n); f.classList.toggle("on",on); f.setAttribute("aria-pressed",on); f.textContent=on?"Agregado ✓":"Agregar 💗"; if(on) explota(e.clientX,e.clientY); actualizarWA();}
 });
 
 /* ---------- cinta ---------- */
@@ -243,16 +271,6 @@ function explota(x,y){
       {duration:800+Math.random()*400,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish=()=>s.remove();
   }
 }
-/* estela de brillitos con el mouse (solo computador) */
-if(!reduce && matchMedia("(hover:hover)").matches){
-  let t=0; addEventListener("pointermove",e=>{
-    if(performance.now()-t<70) return; t=performance.now();
-    const s=document.createElement("span"); s.className="p"; s.textContent="✦"; s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;font-size:.9rem;color:#ffb300`;
-    document.body.appendChild(s);
-    s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:.9},{transform:"translate(-50%,20px) scale(.2)",opacity:0}],{duration:700}).onfinish=()=>s.remove();
-  });
-}
-
 /* ---------- LLUVIA DE ARETES (canvas con física: caen, rebotan y se empujan con el dedo) ---------- */
 (function(){
   const cv=$("#lluvia"), ctx=cv.getContext("2d"), hero=$("#hero"), W0=innerWidth;
