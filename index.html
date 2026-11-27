@@ -193,7 +193,7 @@ function pintar(){
   $("#cats").innerHTML = cats.map(c=>`<button class="${c===actual?'on':''}" data-c="${c}">${c}</button>`).join("");
   $("#grid").innerHTML = PRODUCTOS.filter(p=>actual==="Todos"||p.cat===actual).map((p,i)=>`
     <article class="card" style="--r:${i%2?3:-3}deg;transition-delay:${i*90}ms">
-      <div class="foto">${p.foto?`<img src="${p.foto}" alt="${p.nombre}" loading="lazy" data-ver="${p.foto}">`:`<span class="ph">${p.emoji}</span>`}
+      <div class="foto">${p.foto?`<img src="${p.foto}" alt="${p.nombre}" loading="lazy" decoding="async" width="640" height="640" data-ver="${p.foto}">`:`<span class="ph">${p.emoji}</span>`}
         <button class="corazon ${favs.has(p.nombre)?'on':''}" data-f="${p.nombre}" aria-label="Me gusta">💗</button></div>
       <h3>${p.nombre}</h3>
       <div class="precio">${p.precio?cop(p.precio)+" <small>el par</small>":"Precio por confirmar"}</div>
@@ -249,9 +249,9 @@ if(!reduce && matchMedia("(hover:hover)").matches){
 
 /* ---------- LLUVIA DE ARETES (canvas con física: caen, rebotan y se empujan con el dedo) ---------- */
 (function(){
-  const cv=$("#lluvia"), ctx=cv.getContext("2d"), hero=$("#hero");
+  const cv=$("#lluvia"), ctx=cv.getContext("2d"), hero=$("#hero"), W0=innerWidth;
   let W,H,dpr; const cosas=[]; const colores=["#ff6fa0","#7cc3e8","#ffd95e","#d9c2ff","#ffb3cf"];
-  const imgs=FOTOS_LLUVIA.map(src=>{const i=new Image(); i.src=src; return i;});
+  const imgs=FOTOS_LLUVIA.slice().sort(()=>Math.random()-.5).slice(0,W0<500?14:22).map(src=>{const i=new Image(); i.src=src; return i;});
   function tam(){dpr=Math.min(devicePixelRatio||1,2); W=hero.clientWidth; H=hero.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);}
   tam(); addEventListener("resize",tam);
 
