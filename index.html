@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --rosa:#ff6fa0; --rosa-oscuro:#d94e82; --rosa-claro:#ffe3ee; --crema:#fff8ec;
+  --rosa:#e0457f; --rosa-oscuro:#a82a5a; --rosa-claro:#ffe3ee; --crema:#fff8ec;
   --azul:#7cc3e8; --amarillo:#ffd95e; --lila:#d9c2ff; --tinta:#6b2d4a;
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -60,11 +60,12 @@ h2::before,h2::after{content:"✦";color:var(--amarillo);margin:0 10px;display:i
 .foto{aspect-ratio:1;border-radius:22px;background:linear-gradient(135deg,#ffd6e5,#e7f4ff);display:grid;place-items:center;color:#b07a93;font-weight:500;overflow:hidden;position:relative}
 .foto:has(.par){display:flex;align-items:center;justify-content:center}.foto:has(.par) img{width:50%;padding:4%}.foto img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .4s}.precio small{font-weight:400;color:var(--tinta);opacity:.7}
 .card:hover .foto img{transform:scale(1.06)}
-#ver{position:fixed;inset:0;z-index:100;background:#6b2d4acc;display:none;place-items:center;padding:16px;cursor:zoom-out}#ver.on{display:grid}#ver img{max-width:min(92vw,720px);max-height:88svh;border-radius:24px;border:6px solid #fff;box-shadow:0 12px 40px #0006}
+#ver{position:fixed;inset:0;z-index:100;background:#6b2d4acc;display:none;place-items:center;padding:16px;cursor:zoom-out}#ver.on{display:grid}#ver-x{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--tinta);font-size:1.3rem;cursor:pointer}#ver img{max-width:min(92vw,720px);max-height:88svh;border-radius:24px;border:6px solid #fff;box-shadow:0 12px 40px #0006}
 .foto .ph{font-size:3rem;animation:flota 3s ease-in-out infinite}
 .card h3{font-size:1.1rem;margin:10px 0 2px}
 .precio{color:var(--rosa);font-weight:700}
 .card .btn{font-size:.95rem;padding:9px 20px;margin-top:8px}
+.seccion{grid-column:1/-1;font-size:1.5rem;text-align:left;margin:22px 0 2px;color:var(--rosa-oscuro);border-bottom:3px dotted #ffb3cf;padding-bottom:4px}.seccion small{font-size:.9rem;font-weight:400;opacity:.7}
 .pide.on{background:#3ec28f;box-shadow:0 5px 0 #2a9a70}
 .corazon{position:absolute;top:2px;right:2px;width:44px;height:44px;font-size:1.5rem;background:none;border:0;cursor:pointer;filter:grayscale(1) opacity(.5);transition:transform .2s}
 .corazon.on{filter:none;animation:late .4s}
@@ -112,7 +113,7 @@ footer{text-align:center;padding:40px 0 90px}
 <section class="hero" id="hero">
   <canvas id="lluvia"></canvas>
   <div class="hero-in">
-    <img class="logo" src="logo/logo-elegido-sin-fondo.png" alt="Amy Bisutería">
+    <img class="logo" src="logo/logo-elegido-sin-fondo.png" alt="Amy Bisutería" width="380" height="380" fetchpriority="high">
     <p class="lema">Aretes <span>kawaii</span> para brillar todos los días 🎀</p>
     <p class="lema" style="font-size:1.05rem">$9.000 el par · Efectivo o Nequi 💗</p>
     <a class="btn" href="#catalogo">Ver aretes</a>
@@ -128,11 +129,12 @@ footer{text-align:center;padding:40px 0 90px}
   <h2 id="catalogo">Mis aretes</h2>
   <div class="cats" id="cats"></div>
   <div class="grid" id="grid"></div>
+  
 
 </main>
 
 <footer class="wrap">Hecho con mucho cariño por Amy 💖</footer>
-<div id="ver"><img alt=""></div>
+<div id="ver"><button id="ver-x" aria-label="Cerrar foto">✕</button><img alt=""></div>
 <div id="resumen" role="dialog" aria-label="Mi pedido"><div class="res">
   <h3>Mi pedido 💗</h3><ul id="res-lista"></ul><p class="tot" id="res-tot"></p>
   <a class="btn verde" id="res-wa" href="#">Enviar por WhatsApp 💬</a>
@@ -200,7 +202,7 @@ const favs = new Set();
 
 /* ---------- catálogo ---------- */
 const cats = ["Todos", ...new Set(PRODUCTOS.map(p=>p.cat))];
-let actual = "Todos";
+let actual = "Todos", mostrar = 12;
 const BASE = "https://amybisuteria.github.io/";
 const fotoDe = n => { const p = PRODUCTOS.find(x=>x.nombre===n); return p && p.foto ? BASE + p.foto.replace(/\.png$/,".jpg") : ""; };
 function pedirURL(texto){
@@ -209,16 +211,21 @@ function pedirURL(texto){
   const msg = encodeURIComponent("¡Hola Amy! Quiero estos aretes 💗" + NL + NL + lineas);
   return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${msg}` : "#";
 }
+const LISTA = () => PRODUCTOS.filter(p=>actual==="Todos"||p.cat===actual);
 function pintar(){
   $("#cats").innerHTML = cats.map(c=>`<button class="${c===actual?'on':''}" data-c="${c}">${c}</button>`).join("");
-  $("#grid").innerHTML = PRODUCTOS.filter(p=>actual==="Todos"||p.cat===actual).map((p,i)=>`
-    <article class="card" style="--r:${i%2?3:-3}deg;transition-delay:${(i%4)*60}ms">
+  const tarjeta = (p,i)=>`<article class="card" style="--r:${i%2?3:-3}deg;transition-delay:${(i%4)*60}ms">
       <div class="foto">${p.foto?`<img src="${p.foto.replace('par-','mini-')}" onerror="this.onerror=null;this.src=this.dataset.ver" alt="${p.nombre}" loading="lazy" decoding="async" width="360" height="360" data-ver="${p.foto}">`:`<span class="ph">${p.emoji}</span>`}
 </div>
       <h3>${p.nombre}</h3>
       <div class="precio">${p.precio?cop(p.precio)+" <small>el par</small>":"Precio por confirmar"}</div>
       <button class="btn pide ${favs.has(p.nombre)?"on":""}" data-f="${p.nombre}" aria-pressed="${favs.has(p.nombre)}">${favs.has(p.nombre)?"Agregado ✓":"Agregar 💗"}</button>
-    </article>`).join("");
+    </article>`;
+  const orden = cats.filter(c=>c!=="Todos");
+  $("#grid").innerHTML = orden.filter(c=>actual==="Todos"||c===actual).map(c=>{
+    const l = PRODUCTOS.filter(p=>p.cat===c);
+    return `<h3 class="seccion" id="sec-${orden.indexOf(c)}">${c} <small>${l.length} pares</small></h3>` + l.map(tarjeta).join("");
+  }).join("");
   observar(); actualizarWA();
 }
 function actualizarWA(){
@@ -243,7 +250,7 @@ function observar(){
   const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll(".card").forEach(c=>io.observe(c));
 }
-$("#grid").addEventListener("click",e=>{const i=e.target.closest(".foto img"); if(i){$("#ver img").src=i.dataset.ver; $("#ver").classList.add("on");}});
+$("#grid").addEventListener("click",e=>{const i=e.target.closest(".foto img"); if(i){$("#ver img").src=i.dataset.ver; $("#ver img").alt=i.alt; $("#ver").classList.add("on");}});
 $("#ver").addEventListener("click",()=>$("#ver").classList.remove("on"));
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#ver").classList.remove("on");$("#resumen").classList.remove("on")}});
 addEventListener("scroll",()=>$("#arriba").classList.toggle("on",scrollY>700),{passive:true});
